@@ -1,20 +1,15 @@
 import { ConfidentialityNotice } from '@/components/features';
 import { ArrowIcon, Badge, ImageCarousel } from '@/components/ui';
 import type { Project } from '@/types';
-import { getProjectShowcaseImages, hasProjectRealScreenshots } from '@/utils';
+import {
+  getProjectKeyTechnologies,
+  getProjectShowcaseImages,
+  hasProjectRealScreenshots,
+} from '@/utils';
 
 type ProjectHeroProps = {
   project: Project;
 };
-
-function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="border-line grid grid-cols-[7.5rem_1fr] items-baseline gap-x-10 border-b px-7 py-5 last:border-b-0 max-sm:grid-cols-1 max-sm:gap-y-2 max-sm:px-6">
-      <p className="text-quiet text-xs font-bold tracking-[.14em] uppercase">{label}</p>
-      <div className="text-fg leading-7">{children}</div>
-    </div>
-  );
-}
 
 export function ProjectHero({ project }: ProjectHeroProps) {
   const allImages = getProjectShowcaseImages(project);
@@ -51,12 +46,29 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         ) : null}
       </header>
 
-      <div className="border-line bg-surface mb-10 border">
-        <MetaRow label="Role">
-          <span className="font-medium">{project.role}</span>
-        </MetaRow>
-        <MetaRow label="My scope">{project.ownership}</MetaRow>
-      </div>
+      <dl className="border-line bg-surface mb-10 border">
+        <div className="grid sm:grid-cols-3">
+          {[
+            { label: 'Product', value: project.category },
+            { label: 'Role', value: project.role },
+            { label: 'Key tech', value: getProjectKeyTechnologies(project).join(' · ') },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="border-line border-b px-6 py-5 sm:border-r sm:last:border-r-0"
+            >
+              <dt className="text-muted text-xs font-bold tracking-[.14em] uppercase">
+                {item.label}
+              </dt>
+              <dd className="text-fg mt-2 text-sm leading-6 font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </div>
+        <div className="px-6 py-5">
+          <dt className="text-muted text-xs font-bold tracking-[.14em] uppercase">My scope</dt>
+          <dd className="text-fg mt-2 text-sm leading-6">{project.ownership}</dd>
+        </div>
+      </dl>
 
       {project.showConfidentialityNotice !== false ? (
         <ConfidentialityNotice className="mb-6" />

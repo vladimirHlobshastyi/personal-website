@@ -5,7 +5,7 @@ const rawProjects: Project[] = [
   {
     slug: 'retro-lines',
     title: 'Retro Lines',
-    category: 'Indie Game · Android',
+    category: 'Personal project · Android',
     eyebrow: 'Retro Lines · Android Puzzle Game',
     badge: 'Personal product · Google Play',
     shortDescription:
@@ -60,11 +60,11 @@ const rawProjects: Project[] = [
   {
     slug: 'clinical-education-platform',
     title: 'Clinical Learning Platform',
-    category: 'Healthcare · EdTech',
+    category: 'Healthcare · EdTech · Web',
     eyebrow: 'Clinical Learning Platform · Web',
     badge: 'AI / vibe-coded rescue · architecture refactor',
     shortDescription:
-      'Recovered a clinical learning platform after vibe coding: restored access control, tenant scope, routes, and maintainable feature boundaries.',
+      'A clinical training platform where I restored frontend architecture and access control.',
     subtitle:
       'Web platform for clinical training, assessment and AI-assisted learning workflows, rebuilt into a production-ready React architecture.',
     role: 'Frontend Developer',
@@ -90,6 +90,7 @@ const rawProjects: Project[] = [
       'shadcn/ui',
       'Sentry',
     ],
+    keyTechnologies: ['React 19', 'TypeScript', 'TanStack Query'],
     focus:
       'Architecture recovery after vibe coding, RBAC, tenant scope, route stability, legacy removal and production hardening.',
     cover: '/images/case-07-cover.webp',
@@ -404,7 +405,7 @@ const rawProjects: Project[] = [
     eyebrow: 'Social Media App · iOS & Android',
     badge: 'React Native social app',
     shortDescription:
-      'Built core social flows: feed, stories, content creation, chat, calls, business accounts, analytics, and subscriptions.',
+      'A social app for sharing and connecting, where I built the feed, stories, messaging, and calls.',
     subtitle:
       'Mobile social platform for content creation, messaging, profiles, creator analytics and subscriptions.',
     role: 'React Native Developer',
@@ -434,6 +435,7 @@ const rawProjects: Project[] = [
       'Yup',
       'Sentry',
     ],
+    keyTechnologies: ['React Native', 'TypeScript', 'Firebase'],
     focus:
       'Feed and stories, content creation, chat and calls, business accounts and analytics, subscriptions and moderation.',
     cover: '/images/case-04-cover.webp',
@@ -655,7 +657,7 @@ const rawProjects: Project[] = [
     category: 'Enterprise Operations · Web + Mobile',
     eyebrow: 'Enterprise Operations Platform · Web + Mobile',
     shortDescription:
-      'Built project, task, map, form, and export workflows for an operations product on web and mobile.',
+      'A web and mobile platform for operational projects, where I built task, map, and export workflows.',
     subtitle:
       'Enterprise platform for project workflows, field data, map-based planning and operational exports.',
     role: 'Frontend / Mobile Developer',
@@ -684,6 +686,7 @@ const rawProjects: Project[] = [
       'iOS',
       'Android',
     ],
+    keyTechnologies: ['React', 'Ionic React', 'TypeScript'],
     focus:
       'Project navigation, map-driven planning, structured workflows, tables, dialogs and exports.',
     cover: '/images/case-10-cover.webp',
@@ -779,14 +782,14 @@ const rawProjects: Project[] = [
 ];
 
 const PROJECT_ORDER = [
+  'clinical-education-platform',
+  'social-network-mobile-app',
+  'enterprise-management-platform',
+  'retro-lines',
   'logistics-management-platform',
   'real-estate-platform',
-  'social-network-mobile-app',
-  'retro-lines',
-  'clinical-education-platform',
   'mental-health-mobile-app',
   'saas-admin-dashboard',
-  'enterprise-management-platform',
   'e-commerce-web-platform',
   'real-time-chat-application',
   'react-native-mobile-app',

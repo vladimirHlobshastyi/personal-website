@@ -20,6 +20,7 @@ export function ImageCarousel({
 }: ImageCarouselProps) {
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [imageAspectRatios, setImageAspectRatios] = useState<Record<string, number>>({});
 
   if (images.length === 0) {
     return null;
@@ -29,6 +30,8 @@ export function ImageCarousel({
   const prev = () => setActive((s) => (s === 0 ? images.length - 1 : s - 1));
   const next = () => setActive((s) => (s === images.length - 1 ? 0 : s + 1));
   const blurApplied = blurScreenshots && !revealed;
+  const activeImage = images[active] ?? images[0];
+  const aspectRatio = imageAspectRatios[activeImage] ?? 16 / 9;
 
   return (
     <figure className="border-line bg-surface shadow-card overflow-hidden border">
@@ -59,7 +62,7 @@ export function ImageCarousel({
             <div className="flex shrink-0 gap-2">
               <button
                 onClick={prev}
-                className="border-line text-fg hover:border-accent hover:text-accent grid h-9 w-9 place-items-center border transition-colors"
+                className="border-line text-fg hover:border-accent hover:text-accent grid h-10 w-10 place-items-center border transition-colors"
                 aria-label="Previous screenshot"
                 type="button"
               >
@@ -67,7 +70,7 @@ export function ImageCarousel({
               </button>
               <button
                 onClick={next}
-                className="border-line text-fg hover:border-accent hover:text-accent grid h-11 w-11 place-items-center rounded-md border transition-colors"
+                className="border-line text-fg hover:border-accent hover:text-accent grid h-10 w-10 place-items-center border transition-colors"
                 aria-label="Next screenshot"
                 type="button"
               >
@@ -78,17 +81,24 @@ export function ImageCarousel({
         </div>
       </figcaption>
 
-      <div className="bg-surface-2 relative overflow-hidden">
+      <div className="bg-surface-2 relative overflow-hidden" style={{ aspectRatio }}>
         <div
-          className="flex transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="flex h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translateX(-${active * 100}%)` }}
         >
           {images.map((img, i) => (
-            <div key={img} className="relative aspect-[16/9] w-full shrink-0 overflow-hidden">
+            <div key={img} className="relative h-full w-full shrink-0 overflow-hidden">
               <Image
                 src={img}
                 alt={`${title} — image ${i + 1}`}
                 fill
+                onLoad={(event) => {
+                  const { naturalWidth, naturalHeight } = event.currentTarget;
+                  const ratio = naturalWidth / naturalHeight;
+                  setImageAspectRatios((current) =>
+                    current[img] === ratio ? current : { ...current, [img]: ratio },
+                  );
+                }}
                 className={cn(
                   'object-contain transition-[filter,transform] duration-500',
                   blurApplied && 'scale-[1.04] blur-[14px]',

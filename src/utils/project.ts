@@ -1,28 +1,12 @@
 import { projects } from '@/constants/projects.data';
 import type { Project } from '@/types';
 
-// Platform label shown as a badge on each work card (top-right).
-const PLATFORM_BY_SLUG: Record<string, string> = {
-  'clinical-education-platform': 'Web',
-  'subscription-web-platform': 'Web',
-  'react-native-mobile-app': 'Mobile',
-  'e-commerce-web-platform': 'Web',
-  'mental-health-mobile-app': 'Mobile',
-  'social-network-mobile-app': 'Mobile',
-  'saas-admin-dashboard': 'Web',
-  'logistics-management-platform': 'Web',
-  'real-estate-platform': 'Web',
-  'enterprise-management-platform': 'Web + Mobile',
-  'real-time-chat-application': 'Web (PWA)',
-  'retro-lines': 'Android',
-};
-
-export function getProjectPlatform(slug: string) {
-  return PLATFORM_BY_SLUG[slug] ?? 'Web';
-}
-
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getProjectKeyTechnologies(project: Pick<Project, 'stack' | 'keyTechnologies'>) {
+  return project.keyTechnologies ?? project.stack.slice(0, 3);
 }
 
 export function getProjectPreviewPath(slug: string) {

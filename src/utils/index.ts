@@ -8,7 +8,7 @@ export {
 } from './blog';
 export {
   getProjectBySlug,
-  getProjectPlatform,
+  getProjectKeyTechnologies,
   getProjectPreviewPath,
   getProjectShowcaseImages,
   hasProjectRealScreenshots,

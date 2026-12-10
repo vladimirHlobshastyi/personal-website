@@ -9,6 +9,7 @@ export type Project = {
   role: string;
   ownership: string;
   stack: string[];
+  keyTechnologies?: string[];
   focus: string;
   keywords?: string[];
   links?: { label: string; href: string }[];
