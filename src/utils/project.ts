@@ -24,5 +24,5 @@ export function getProjectShowcaseImages(project: Pick<Project, 'cover' | 'image
     return preview ? [preview] : [];
   }
 
-  return project.images[0] === preview ? project.images : [preview, ...project.images];
+  return [...new Set([preview, ...project.images].filter(Boolean))];
 }
