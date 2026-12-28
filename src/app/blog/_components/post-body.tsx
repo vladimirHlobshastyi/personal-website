@@ -84,7 +84,7 @@ const markdownComponents: Components = {
   hr: (props) => <hr className="border-line my-12" {...props} />,
   strong: (props) => <strong className="text-fg font-semibold" {...props} />,
   img: ({ src, alt }) => {
-    if (!src) return null;
+    if (typeof src !== 'string' || !src) return null;
 
     return (
       <Image
