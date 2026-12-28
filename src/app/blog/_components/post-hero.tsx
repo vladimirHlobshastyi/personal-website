@@ -37,7 +37,7 @@ export function PostHero({ post }: { post: Post }) {
           alt={post.title}
           priority
           sizes="(max-width: 768px) 100vw, 720px"
-          className="mx-auto aspect-square max-w-3xl"
+          className="mx-auto aspect-square max-w-2xl"
         />
       </figure>
     </header>

@@ -2,6 +2,41 @@ import type { Post } from '@/types';
 
 const rawPosts: Omit<Post, never>[] = [
   {
+    slug: 'ai-speed-quality-product-bugs',
+    title: 'Why Has Our Speed Increased So Much While Product Quality Hasn\'t?',
+    description:
+      'AI has made development much faster, but simple UI bugs still reach production. Unit tests, UI tests and screenshot comparisons can help teams keep up.',
+    cover: '/images/blog/ai-speed-quality-cover.webp',
+    tags: [
+      'software-engineering',
+      'artificial-intelligence',
+      'automated-testing',
+      'frontend-development',
+      'software-quality',
+    ],
+    publishedAt: '2026-12-28',
+    ogTitle: 'Why Has Our Speed Increased So Much While Product Quality Hasn\'t?',
+    content: `I think our industry has changed more in the last couple of years than it did in the previous ten. AI tools are now part of our daily work, and development has become much faster. (The workload on engineers has grown too, as we have more code and context to review.)
+
+What I see more often is that the priority is to ship new features. Meanwhile, even the biggest products have surprisingly simple bugs. (I could write a separate post about the bugs I’ve reported in the LinkedIn mobile app.)
+
+Take YouTube Music. I took these screenshots on my Samsung Galaxy S23. Look at the switch between music and video at the top. One side is barely visible.
+
+| Music view | Video view |
+| --- | --- |
+| ![YouTube Music player showing the music and video switch](/images/blog/ai-speed-quality-music-view.webp) | ![YouTube Music video player showing the same music and video switch](/images/blog/ai-speed-quality-video-view.webp) |
+
+It looks like the control has run out of space. One way to prevent this is to give each option a minimum width and make sure the surrounding buttons leave enough room.
+
+As a developer, I think this is where we need to invest more time in automated testing. When code changes this quickly, it’s hard to catch every detail during review.
+
+Unit tests can catch logic errors, while UI tests and screenshot comparisons can help spot layout issues like this one. The more critical flows we cover, the more confidently we can make changes.
+
+Are your teams spending more time on testing as AI speeds up development?
+
+#SoftwareEngineering #ArtificialIntelligence #AutomatedTesting #FrontendDevelopment #SoftwareQuality`,
+  },
+  {
     slug: 'ai-agent-insider-threat',
     title: 'The Trojan horse in your CRM: how companies get hacked through one AI-readable field',
     description:

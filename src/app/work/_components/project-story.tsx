@@ -7,7 +7,7 @@ type ProjectStoryProps = {
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-accent before:bg-accent/50 mb-5 inline-flex items-center gap-3 text-[0.7rem] font-bold tracking-[.16em] uppercase before:block before:h-px before:w-7">
+    <h2 className="text-quiet before:bg-accent/50 mb-5 inline-flex items-center gap-3 text-[0.68rem] font-bold tracking-[.1em] uppercase before:block before:h-px before:w-7">
       {children}
     </h2>
   );
@@ -17,17 +17,17 @@ export function ProjectStory({ project }: ProjectStoryProps) {
   return (
     <section className="mt-12">
       <div className="grid gap-5 lg:grid-cols-[.9fr_1.1fr]">
-        <article className="border-line bg-surface border p-8 max-sm:p-6">
+        <article className="border-line bg-surface rounded-[0.25rem] border p-8 max-sm:p-6">
           <Eyebrow>Product context</Eyebrow>
           <p className="text-fg text-[1.0625rem] leading-8">{project.overview}</p>
         </article>
-        <article className="border-line bg-surface border p-8 max-sm:p-6">
+        <article className="border-line bg-surface-2/55 rounded-[0.25rem] border p-8 max-sm:p-6">
           <Eyebrow>Challenge</Eyebrow>
           <p className="text-muted text-[1.0625rem] leading-8">{project.challenge}</p>
         </article>
       </div>
 
-      <article className="border-line bg-surface mt-5 border p-8 max-sm:p-6">
+      <article className="border-line bg-surface mt-5 rounded-[0.25rem] border p-8 max-sm:p-6">
         <Eyebrow>Outcome</Eyebrow>
         <p className="text-muted text-[1.0625rem] leading-8">{project.outcome}</p>
       </article>
@@ -46,7 +46,7 @@ export function ProjectStory({ project }: ProjectStoryProps) {
           {project.responsibilities.map((item, index) => (
             <article
               key={item.title}
-              className="border-line bg-surface border p-8 max-sm:p-6"
+              className="border-line bg-surface rounded-[0.25rem] border p-8 max-sm:p-6"
             >
               <span className="text-accent text-sm font-bold tabular-nums">
                 {String(index + 1).padStart(2, '0')}

@@ -20,7 +20,7 @@ export function ProjectCard({ project, priority = false, featured = false }: Pro
     <Link
       href={`${ROUTES.work}/${project.slug}`}
       aria-label={`View ${project.title} case study`}
-      className="group border-line bg-surface hover:border-line-strong hover:shadow-card focus-visible:outline-accent flex h-full flex-col overflow-hidden border transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group border-line bg-surface hover:border-line-strong hover:shadow-card focus-visible:outline-accent flex h-full flex-col overflow-hidden rounded-[0.25rem] border transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="border-line bg-surface-2 relative aspect-[16/10] overflow-hidden border-b">
         <Image
@@ -43,22 +43,16 @@ export function ProjectCard({ project, priority = false, featured = false }: Pro
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-accent text-xs font-bold tracking-[.1em] uppercase">
-          {project.category}
-        </p>
+        <p className="text-quiet text-xs font-semibold tracking-[.02em]">{project.category}</p>
         <h3 className="text-fg mt-3 text-[1.375rem] leading-tight font-semibold tracking-[-0.035em]">
           {project.title}
         </h3>
         <p className="text-muted mt-3 text-sm leading-6">{project.shortDescription}</p>
 
-        <div className="mt-5 space-y-2 text-sm leading-6">
-          <p className="text-muted">
-            <span className="text-fg font-semibold">Role:</span> {project.role}
-          </p>
-          <p className="text-muted">
-            <span className="text-fg font-semibold">Tech:</span>{' '}
-            {getProjectKeyTechnologies(project).join(' · ')}
-          </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs leading-5">
+          <span className="text-muted">{project.role}</span>
+          <span aria-hidden="true" className="bg-line h-1 w-1 rounded-full" />
+          <span className="text-accent-tech">{getProjectKeyTechnologies(project).join(' · ')}</span>
         </div>
 
         <div className="mt-auto pt-6">

@@ -34,7 +34,7 @@ export function ImageCarousel({
   const aspectRatio = imageAspectRatios[activeImage] ?? 16 / 9;
 
   return (
-    <figure className="border-line bg-surface shadow-card overflow-hidden border">
+    <figure className="border-line bg-surface shadow-card overflow-hidden rounded-[0.25rem] border">
       <figcaption className="border-line bg-surface-2/50 flex items-center justify-between gap-4 border-b px-5 py-3.5 max-sm:flex-col max-sm:items-start max-sm:px-4">
         <span className="text-accent before:bg-accent/50 inline-flex items-center gap-3 text-[0.7rem] font-bold tracking-[.18em] uppercase before:block before:h-px before:w-7">
           {label}

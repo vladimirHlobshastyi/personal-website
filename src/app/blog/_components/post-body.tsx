@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
+import Image from 'next/image';
 
 type PostBodyProps = {
   content: string;
@@ -82,6 +83,20 @@ const markdownComponents: Components = {
   td: (props) => <td className="border-line border-t px-4 py-3 align-top" {...props} />,
   hr: (props) => <hr className="border-line my-12" {...props} />,
   strong: (props) => <strong className="text-fg font-semibold" {...props} />,
+  img: ({ src, alt }) => {
+    if (!src) return null;
+
+    return (
+      <Image
+        src={src}
+        alt={alt ?? ''}
+        width={591}
+        height={1280}
+        sizes="(max-width: 768px) 100vw, 672px"
+        className="my-2 h-auto w-full rounded-lg"
+      />
+    );
+  },
 };
 
 export function PostBody({ content }: PostBodyProps) {

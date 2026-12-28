@@ -23,7 +23,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           </span>
           {project.badge ? <Badge>{project.badge}</Badge> : null}
         </div>
-        <h1 className="tracking-tightest text-[clamp(2.75rem,5.2vw,4.5rem)] leading-[.98] font-semibold">
+        <h1 className="tracking-tightest text-[clamp(2.5rem,4.8vw,3.75rem)] leading-[1.02] font-semibold">
           {project.title}
         </h1>
         <p className="text-muted mt-6 max-w-2xl text-lg leading-8">{project.subtitle}</p>
@@ -46,7 +46,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         ) : null}
       </header>
 
-      <dl className="border-line bg-surface mb-10 border">
+      <dl className="border-line bg-surface shadow-card mb-10 overflow-hidden rounded-[0.25rem] border">
         <div className="grid sm:grid-cols-3">
           {[
             { label: 'Product', value: project.category },
@@ -55,9 +55,9 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           ].map((item) => (
             <div
               key={item.label}
-              className="border-line border-b px-6 py-5 sm:border-r sm:last:border-r-0"
+              className="border-line bg-surface-2/35 border-b px-6 py-5 sm:border-r sm:last:border-r-0"
             >
-              <dt className="text-muted text-xs font-bold tracking-[.14em] uppercase">
+              <dt className="text-quiet text-[0.68rem] font-bold tracking-[.1em] uppercase">
                 {item.label}
               </dt>
               <dd className="text-fg mt-2 text-sm leading-6 font-medium">{item.value}</dd>
@@ -65,7 +65,9 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           ))}
         </div>
         <div className="px-6 py-5">
-          <dt className="text-muted text-xs font-bold tracking-[.14em] uppercase">My scope</dt>
+          <dt className="text-quiet text-[0.68rem] font-bold tracking-[.1em] uppercase">
+            My scope
+          </dt>
           <dd className="text-fg mt-2 text-sm leading-6">{project.ownership}</dd>
         </div>
       </dl>

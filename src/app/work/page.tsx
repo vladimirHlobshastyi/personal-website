@@ -13,8 +13,8 @@ export default function WorkPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
       />
-      <section className="mb-8 grid grid-cols-[1fr_.8fr] items-end gap-10 max-lg:grid-cols-1">
-        <h1 className="tracking-tightest text-[clamp(2.75rem,5.2vw,4.5rem)] leading-[.98] font-semibold">
+      <section className="mb-7 grid grid-cols-[1fr_.8fr] items-end gap-10 max-lg:grid-cols-1">
+        <h1 className="tracking-tightest text-[clamp(2.5rem,4.8vw,4rem)] leading-[.98] font-semibold">
           Selected projects
         </h1>
         <p className="text-muted text-lg leading-8">
@@ -22,7 +22,7 @@ export default function WorkPage() {
         </p>
       </section>
 
-      <p className="text-muted mb-8 max-w-3xl text-sm leading-6">
+      <p className="text-quiet mb-9 max-w-3xl text-sm leading-6">
         Commercial work is shown with anonymized names and visuals where needed.
       </p>
 
